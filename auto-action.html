@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4e8" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="robots" content="noindex" />
   <title>アカウント認証・お手続き完了｜ノミドキ（Nomidoki）</title>
 
@@ -12,12 +15,12 @@
 
   <style>
     :root {
-      --primary: #0d9488;
-      --primary-hover: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --primary-border: #99f6e4;
-      --page-bg: #f4f9f8;
+      --primary: #0f766e;
+      --primary-hover: #0b5f59;
+      --primary-dark: #134e4a;
+      --primary-light: #e6f7f1;
+      --primary-border: #9adbc8;
+      --page-bg: #fff7ed;
       --surface: #ffffff;
       --surface-muted: #f8fafc;
       --text-main: #0f172a;
@@ -300,9 +303,9 @@
         <form onsubmit="submitNewPassword(event)">
           <div class="form-group">
             <label class="form-label" for="new-password-input">新しいパスワード</label>
-            <input type="password" id="new-password-input" class="form-input" placeholder="半角英字と半角数字を含む6文字以上" oninput="checkNewPwRules(this.value)" required />
+            <input type="password" id="new-password-input" class="form-input" placeholder="半角英字と半角数字を含む8文字以上" oninput="checkNewPwRules(this.value)" required />
             <div class="pw-rules-box">
-              <div class="pw-rule-item" id="rule-len">○ 6文字以上で入力</div>
+              <div class="pw-rule-item" id="rule-len">○ 8文字以上で入力</div>
               <div class="pw-rule-item" id="rule-mix">○ 半角英字と半角数字の2種類を組み合わせる（全角・スペース不可）</div>
             </div>
           </div>
@@ -372,7 +375,7 @@
     }
 
     function validatePassword(pw) {
-      const hasMinLen = pw.length >= 6;
+      const hasMinLen = pw.length >= 8;
       const hasAlpha = /[A-Za-z]/.test(pw);
       const hasDigit = /[0-9]/.test(pw);
       const isAsciiOnly = /^[!-~]+$/.test(pw);
@@ -388,7 +391,7 @@
       const lenEl = document.getElementById('rule-len');
       const mixEl = document.getElementById('rule-mix');
       lenEl.classList.toggle('valid', res.hasMinLen);
-      lenEl.textContent = `${res.hasMinLen ? '✓' : '○'} 6文字以上で入力`;
+      lenEl.textContent = `${res.hasMinLen ? '✓' : '○'} 8文字以上で入力`;
       mixEl.classList.toggle('valid', res.hasMix);
       mixEl.textContent = `${res.hasMix ? '✓' : '○'} 半角英字と半角数字の2種類を組み合わせる（全角・スペース不可）`;
     };
@@ -400,7 +403,7 @@
       const check = validatePassword(newPw);
 
       if (!check.isValid) {
-        errEl.textContent = '半角英字と半角数字を組み合わせた6文字以上で入力してください。';
+        errEl.textContent = '半角英字と半角数字を組み合わせた8文字以上で入力してください。';
         errEl.classList.remove('hidden');
         return;
       }
