@@ -1466,18 +1466,20 @@
     .select-chip { border-radius: 999px; }
     .select-chip.active { background: linear-gradient(135deg, #0f766e, #14b8a6); border-color: transparent; }
     .modal-dialog { border-radius: 28px; padding: 26px; }
-    .reminder-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
-    .reminder-field { background: var(--surface-muted); border: 1px solid var(--border-soft); border-radius: 16px; padding: 10px; }
+    .reminder-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; min-width: 0; }
+    .reminder-field { background: var(--surface-muted); border: 1px solid var(--border-soft); border-radius: 16px; padding: 10px; min-width: 0; overflow: hidden; }
     .reminder-field label { display: block; font-size: 0.90rem; font-weight: 800; margin-bottom: 6px; }
-    .reminder-field input { width: 100%; min-height: 42px; border: 1.5px solid var(--border-color); border-radius: 12px; padding: 7px 9px; background: #fff; }
+    .reminder-field input { display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 46px; border: 1.5px solid var(--border-color); border-radius: 12px; padding: 7px 6px; background: #fff; font-size: 1rem; text-align: center; -webkit-appearance: none; appearance: none; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .site-footer { background: #173f3a; }
     @media (max-width: 767px) {
       .container { padding: 0 12px; }
-      .header-inner { min-height: 62px; }
+      .header-inner { min-height: 62px; flex-wrap: wrap; gap: 8px; }
+      .brand { min-width: 0; }
       .brand-sub { display: none; }
-      .header-actions .btn { min-height: 38px; padding: 7px 11px; font-size: 0.92rem; }
-      .user-pill { max-width: 132px; }
+      .header-actions { flex: 1 1 190px; min-width: 0; }
+      .header-actions .btn { min-height: 40px; padding: 7px 11px; font-size: 0.92rem; }
+      .user-pill { max-width: 100%; min-width: 0; }
       .hero-section { padding: 34px 0 32px; }
       .hero-cta-row .btn { flex: 1 1 100%; }
       .card { padding: 18px 16px; border-radius: 22px; }
@@ -3647,7 +3649,7 @@
       const displayName = appState.nickname || currentUser.displayName || 'ユーザー';
       if (isGuest) {
         authArea.innerHTML = `
-          <span class="user-pill">🧪 ${escapeHtml(displayName)}</span>
+          <span class="user-pill">🧪 ゲスト</span>
           <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料登録</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="handleLogout()">体験終了</button>
         `;
