@@ -395,8 +395,9 @@
       font-weight: 700;
       color: var(--text-secondary);
       text-decoration: none;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: var(--radius-sm);
+      white-space: nowrap;
     }
 
     .header-nav-links a:hover {
@@ -404,7 +405,7 @@
       color: var(--primary-hover);
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 1120px) {
       .header-nav-links {
         display: flex;
       }
@@ -1542,17 +1543,17 @@
       <!-- 未ログイン時のナビゲーションリンク -->
       <nav class="header-nav-links" id="lp-header-nav" aria-label="サイト内ナビゲーション">
         <a href="#lp-features">特徴</a>
-        <a href="columns.html">解説コラム</a>
-        <a href="faq.html">使い方・Q&amp;A</a>
-        <a href="#lp-disclaimer">医療免責</a>
-        <a href="#lp-legal">規約・ポリシー</a>
+        <a href="columns.html">コラム</a>
+        <a href="faq.html">Q&amp;A</a>
+        <a href="#lp-disclaimer">大切なお知らせ</a>
+        <a href="#lp-legal">規約</a>
         <a href="contact.html">お問い合わせ</a>
       </nav>
 
       <!-- 右上アクションエリア（ログイン状態に応じて切替） -->
       <div class="header-actions" id="header-auth-area">
         <button type="button" class="btn btn-outline btn-sm" onclick="openAuthModal('login')">ログイン</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料会員登録</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料登録</button>
       </div>
     </div>
   </header>
@@ -1596,7 +1597,7 @@
           <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:0.98rem;">
             <li style="display:flex; gap:8px; align-items:flex-start;">
               <span style="color:var(--primary); font-weight:800;">✓</span>
-              <span><strong>ワンタップ記録</strong>｜時刻と残りを自動で数えます</span>
+              <span><strong>ワンタップ記録</strong>｜時刻・残りを自動計算</span>
             </li>
             <li style="display:flex; gap:8px; align-items:flex-start;">
               <span style="color:var(--primary); font-weight:800;">✓</span>
@@ -1604,7 +1605,7 @@
             </li>
             <li style="display:flex; gap:8px; align-items:flex-start;">
               <span style="color:var(--primary); font-weight:800;">✓</span>
-              <span><strong>サプリの飲み時チェック</strong>｜成分の重なりも確認</span>
+              <span><strong>サプリ確認</strong>｜飲み時・成分の重なり</span>
             </li>
             <li style="display:flex; gap:8px; align-items:flex-start;">
               <span style="color:var(--primary); font-weight:800;">✓</span>
@@ -3628,7 +3629,7 @@
         authArea.innerHTML = `
           <button type="button" class="btn btn-ghost btn-sm" onclick="openGuestConfirmModal()">サンプルでお試し</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="openAuthModal('login')">ログイン</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料会員登録</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料登録</button>
         `;
         return;
       }
@@ -3647,7 +3648,7 @@
       if (isGuest) {
         authArea.innerHTML = `
           <span class="user-pill">🧪 ${escapeHtml(displayName)}</span>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料会員登録</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">無料登録</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="handleLogout()">体験終了</button>
         `;
       } else {
