@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="ノミドキ（Nomidoki）は、処方薬・市販薬の服用スケジュールと残薬管理、サプリメントの栄養特性に基づく参考タイミング・成分重複チェックができる無料クラウド服薬管理Webアプリです。" />
   <meta name="theme-color" content="#fff4e8" />
+  <meta name="color-scheme" content="light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -23,6 +24,7 @@
        1. デザインシステム変数（完全レスポンシブ・単一ファイル完結）
        ========================================================================== */
     :root {
+      color-scheme: light;
       --primary: #0f766e;
       --primary-hover: #0b5f59;
       --primary-dark: #134e4a;
@@ -1365,11 +1367,12 @@
        10. 改善版UI（効率的・キュート・簡単で分かりやすい）
        ========================================================================== */
     body {
-      background:
-        radial-gradient(circle at 8% -4%, rgba(251, 113, 133, 0.16), transparent 30rem),
-        radial-gradient(circle at 96% 0%, rgba(45, 212, 191, 0.18), transparent 32rem),
-        linear-gradient(180deg, #fff8ef 0%, var(--page-bg) 46%, #fffdf8 100%);
+      background-color: #fff7ed;
+      background-image: linear-gradient(180deg, #fff8ef 0%, var(--page-bg) 46%, #fffdf8 100%);
+      color: var(--text-main);
     }
+    #today-greeting-title, .next-dose-title { color: var(--text-main); }
+    .next-dose-card > * { position: relative; z-index: 1; }
     .container { max-width: 1080px; }
     .site-header {
       background: rgba(255, 253, 249, 0.9);
@@ -1400,10 +1403,7 @@
       outline: 3px solid rgba(249, 115, 22, 0.45); outline-offset: 2px;
     }
     .hero-section {
-      background:
-        radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.28), transparent 18rem),
-        radial-gradient(circle at 8% 90%, rgba(45, 212, 191, 0.22), transparent 20rem),
-        linear-gradient(135deg, #fff7ed, #ecfdf5 58%, #fff1f2);
+      background: linear-gradient(135deg, #fff7ed, #ecfdf5 58%, #fff1f2);
       padding: 52px 0 46px;
     }
     .hero-title { letter-spacing: -0.035em; }
@@ -1445,8 +1445,8 @@
       box-shadow: 0 14px 32px rgba(249, 115, 22, 0.13);
     }
     .next-dose-card::after {
-      content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
-      right: -58px; top: -72px; background: rgba(251, 113, 133, 0.18);
+      content: ""; position: absolute; width: 104px; height: 104px; border-radius: 50%;
+      right: -42px; top: -52px; background: rgba(251, 113, 133, 0.12); z-index: 0;
     }
     .next-dose-eyebrow { font-size: 0.76rem; font-weight: 800; color: #c2410c; letter-spacing: 0.06em; }
     .next-dose-title { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.35; font-weight: 800; margin: 4px 0; }
